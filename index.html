@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>比特币地址类型 & 量子风险 · 完整版 · 911</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   BITCOIN · ADDRESS & QUANTUM  —  Cinematic Fintech Page
+   完整版: 5种地址 / 中本聪创世地址 / Claude密码事件 / 各方表态 / 行动指南
+   设计: 深空黑金主题 / 粒子网络 / 3D悬停 / 滚动渐入
+   作者: 911   ·   数据截至 2026.12.03
+   ============================================================ */
+:root{
+  --bg:#05070c; --bg2:#0a0d16;
+  --gold:#f7a72c; --gold-l:#ffd36a; --gold-d:#c97f12;
+  --gold-rgb:247,167,44;
+  --ink:#f6f1e7; --muted:#a89f8c; --dim:#6d6555;
+  --card:rgba(20,22,32,.62); --line:rgba(247,167,44,.16);
+  --red:#ff5a6e; --cyan:#46d6e8; --green:#3ddc97; --violet:#a98bff;
+  --font-d:'Space Grotesk','Noto Sans SC',sans-serif;
+  --font-ui:'Inter','Noto Sans SC',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--font-ui);
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.6;
+}
+::selection{background:rgba(var(--gold-rgb),.3);color:#fff;}
+
+/* ---------- 背景层 ---------- */
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.nebula{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.nebula i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform;}
+.nebula i:nth-child(1){width:52vw;height:52vw;left:-14vw;top:-16vw;
+  background:radial-gradient(circle,rgba(var(--gold-rgb),.30),transparent 68%);animation:float1 24s ease-in-out infinite alternate;}
+.nebula i:nth-child(2){width:44vw;height:44vw;right:-12vw;top:14vh;
+  background:radial-gradient(circle,rgba(169,139,255,.14),transparent 68%);animation:float2 30s ease-in-out infinite alternate;}
+.nebula i:nth-child(3){width:40vw;height:40vw;left:24vw;bottom:-18vw;
+  background:radial-gradient(circle,rgba(70,214,232,.09),transparent 68%);animation:float1 34s ease-in-out infinite alternate-reverse;}
+@keyframes float1{to{transform:translate(7vw,5vh) scale(1.15);}}
+@keyframes float2{to{transform:translate(-6vw,7vh) scale(.9);}}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(var(--gold-rgb),.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(var(--gold-rgb),.05) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 22%,#000 25%,transparent 92%);
+  animation:gridPulse 12s ease-in-out infinite;}
+@keyframes gridPulse{0%,100%{opacity:.45;}50%{opacity:.8;}}
+.scanline{position:fixed;left:0;right:0;height:180px;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(var(--gold-rgb),.035),transparent);animation:scan 11s linear infinite;}
+@keyframes scan{0%{top:-180px;}100%{top:100%;}}
+
+/* 漂浮比特币符号 */
+.btc-rain{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.btc-rain span{position:absolute;font-family:var(--font-d);color:var(--gold);
+  font-weight:700;opacity:.055;will-change:transform;line-height:1;}
+@keyframes rise{from{transform:translateY(110vh) rotate(0);}to{transform:translateY(-20vh) rotate(360deg);}}
+
+/* ---------- 布局 ---------- */
+.wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 28px;}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;position:relative;padding:80px 0 60px;}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;padding:8px 18px;border-radius:30px;
+  border:1px solid var(--line);background:rgba(var(--gold-rgb),.06);
+  font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--gold-l);
+  margin-bottom:30px;backdrop-filter:blur(8px);}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 12px var(--gold);animation:blink 1.8s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+.coin-wrap{position:relative;width:150px;height:150px;margin-bottom:34px;}
+.coin{position:absolute;inset:0;border-radius:50%;
+  background:
+    radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),transparent 34%),
+    conic-gradient(from 0deg,#ffd76a,#f7a72c 25%,#c97f12 50%,#f7a72c 75%,#ffd76a);
+  box-shadow:0 0 0 2px rgba(255,211,106,.5),0 0 60px rgba(var(--gold-rgb),.55),
+             inset 0 -12px 26px rgba(120,60,0,.5),inset 0 10px 24px rgba(255,240,180,.35);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-d);font-weight:700;font-size:88px;color:#7a4a08;
+  text-shadow:0 1px 0 rgba(255,255,255,.5),0 -2px 3px rgba(90,50,0,.4);
+  animation:coinSpin 6s ease-in-out infinite,coinFloat 5s ease-in-out infinite;}
+@keyframes coinSpin{0%,100%{transform:rotateY(-18deg);}50%{transform:rotateY(18deg);}}
+@keyframes coinFloat{0%,100%{margin-top:0;}50%{margin-top:-14px;}}
+/* 硬币高光扫过 */
+.coin::after{content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);
+  transform:skewX(-20deg);animation:coinShine 4s ease-in-out infinite;pointer-events:none;}
+@keyframes coinShine{0%,55%{left:-70%;}80%,100%{left:140%;}}
+.coin-ring{position:absolute;inset:-22px;border-radius:50%;border:1px dashed rgba(var(--gold-rgb),.35);
+  animation:ringSpin 22s linear infinite;}
+.coin-ring::before,.coin-ring::after{content:'';position:absolute;width:8px;height:8px;border-radius:50%;
+  background:var(--gold-l);box-shadow:0 0 14px var(--gold);}
+.coin-ring::before{top:-4px;left:50%;}.coin-ring::after{bottom:-4px;left:50%;}
+@keyframes ringSpin{to{transform:rotate(360deg);}}
+
+.hero h1{font-family:var(--font-d);font-size:clamp(34px,5.4vw,68px);font-weight:700;
+  line-height:1.15;letter-spacing:-1px;margin-bottom:22px;}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--gold-l),var(--gold),var(--gold-l));
+  background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 5s linear infinite;}
+@keyframes shine{to{background-position:200% center;}}
+.hero-sub{font-size:clamp(15px,2vw,20px);color:var(--muted);letter-spacing:8px;
+  font-weight:500;margin-bottom:14px;}
+.hero-sub b{color:var(--gold);font-weight:600;}
+.hero-note{font-family:var(--mono);font-size:12px;letter-spacing:1.5px;color:var(--gold-l);
+  padding:7px 16px;border:1px solid rgba(var(--gold-rgb),.28);border-radius:20px;
+  background:rgba(var(--gold-rgb),.06);margin-bottom:40px;}
+.hero-meta{display:flex;gap:36px;flex-wrap:wrap;justify-content:center;}
+.hero-meta div{display:flex;flex-direction:column;gap:4px;}
+.hero-meta b{font-family:var(--mono);font-size:24px;color:var(--gold-l);}
+.hero-meta span{font-size:12px;color:var(--dim);letter-spacing:2px;}
+.scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+  font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--dim);
+  display:flex;flex-direction:column;align-items:center;gap:10px;}
+.scroll-hint::after{content:'';width:1px;height:44px;background:linear-gradient(var(--gold),transparent);
+  animation:scrollLine 2s ease-in-out infinite;}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}
+  50.1%{transform:scaleY(1);transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+
+/* ---------- Section 通用 ---------- */
+.sec{padding:88px 0 20px;}
+.sec-head{margin-bottom:42px;}
+.sec-kicker{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--gold);margin-bottom:12px;}
+.sec-title{font-family:var(--font-d);font-size:clamp(26px,3.6vw,40px);font-weight:700;letter-spacing:-.5px;}
+.sec-title em{font-style:normal;color:var(--gold-l);}
+.sec-title::after{content:'';display:block;width:64px;height:3px;border-radius:3px;margin-top:16px;
+  background:linear-gradient(90deg,var(--gold),transparent);}
+.sec-desc{font-size:14px;color:var(--muted);margin-top:14px;line-height:1.75;max-width:760px;}
+
+/* ---------- 地址类型卡片 ---------- */
+.addr-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+@media(max-width:1000px){.addr-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.addr-grid{grid-template-columns:1fr;}}
+.addr-card{--c:var(--gold);--c-rgb:247,167,44;position:relative;padding:26px 20px 22px;border-radius:18px;
+  background:linear-gradient(160deg,rgba(var(--c-rgb),.09),var(--card) 46%);
+  border:1px solid rgba(var(--c-rgb),.22);overflow:hidden;cursor:default;
+  transition:transform .45s cubic-bezier(.2,.8,.25,1),box-shadow .45s,border-color .45s;
+  transform-style:preserve-3d;}
+.addr-card::before{content:'';position:absolute;top:0;left:-120%;width:70%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.11),transparent);
+  transition:left .7s ease;pointer-events:none;}
+.addr-card:hover{transform:translateY(-10px) rotateX(4deg) rotateY(-4deg);
+  box-shadow:0 24px 60px -20px rgba(0,0,0,.7),0 0 0 1px rgba(var(--c-rgb),.5),0 0 46px rgba(var(--c-rgb),.22);
+  border-color:rgba(var(--c-rgb),.6);}
+.addr-card:hover::before{left:150%;}
+.addr-num{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:700;
+  color:var(--c);border:1px solid rgba(var(--c-rgb),.4);background:rgba(var(--c-rgb),.1);}
+.addr-icon{width:60px;height:60px;border-radius:16px;margin-bottom:18px;
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-d);
+  font-size:34px;font-weight:700;color:#fff;
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.45),transparent 45%),
+             linear-gradient(145deg,var(--c),rgba(var(--c-rgb),.55));
+  box-shadow:0 8px 26px -6px rgba(var(--c-rgb),.6),inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .5s cubic-bezier(.2,1.4,.4,1);}
+.addr-card:hover .addr-icon{transform:rotate(-12deg) scale(1.08);}
+.addr-name{font-family:var(--font-d);font-size:16px;font-weight:700;margin-bottom:4px;}
+.addr-name small{display:block;font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:1px;font-weight:400;margin-top:3px;}
+.addr-prefix{display:inline-block;margin:12px 0 10px;padding:5px 12px;border-radius:8px;
+  font-family:var(--mono);font-size:12px;color:var(--c);background:rgba(var(--c-rgb),.1);
+  border:1px solid rgba(var(--c-rgb),.25);}
+.addr-eg{font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:16px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.addr-feats{list-style:none;border-top:1px dashed rgba(var(--c-rgb),.22);padding-top:14px;}
+.addr-feats li{position:relative;padding-left:16px;font-size:12.5px;color:var(--muted);margin-bottom:8px;}
+.addr-feats li::before{content:'';position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;
+  background:var(--c);box-shadow:0 0 8px rgba(var(--c-rgb),.7);}
+
+/* ---------- 创世地址专题 ---------- */
+.genesis{position:relative;margin-top:34px;padding:36px 38px 34px;border-radius:22px;
+  background:linear-gradient(135deg,rgba(var(--gold-rgb),.13),rgba(255,90,110,.07) 62%,var(--card));
+  border:1px solid rgba(var(--gold-rgb),.34);overflow:hidden;
+  box-shadow:0 24px 70px -30px rgba(var(--gold-rgb),.35);}
+.genesis::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--red),transparent);
+  animation:topGlow 4s ease-in-out infinite;}
+@keyframes topGlow{0%,100%{opacity:.45;}50%{opacity:1;}}
+.genesis::after{content:'∞';position:absolute;right:18px;bottom:-52px;font-family:var(--font-d);
+  font-size:190px;color:rgba(var(--gold-rgb),.045);line-height:1;pointer-events:none;}
+.genesis-top{display:flex;gap:26px;align-items:center;flex-wrap:wrap;position:relative;z-index:1;}
+.genesis-coin{width:92px;height:92px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:52px;font-family:var(--font-d);font-weight:700;color:#7a4a08;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),transparent 34%),
+             conic-gradient(from 0deg,#ffd76a,#f7a72c 25%,#c97f12 50%,#f7a72c 75%,#ffd76a);
+  box-shadow:0 0 0 2px rgba(255,211,106,.45),0 0 44px rgba(var(--gold-rgb),.5),
+             inset 0 -8px 18px rgba(120,60,0,.5);animation:coinFloat 5s ease-in-out infinite;}
+.genesis-top h3{font-family:var(--font-d);font-size:clamp(22px,3vw,30px);margin-bottom:8px;}
+.genesis-top h3 span{color:var(--gold-l);}
+.genesis-top p{font-size:14px;color:var(--muted);line-height:1.75;max-width:720px;}
+.genesis-tagline{display:inline-block;margin-top:12px;padding:6px 13px;border-radius:8px;
+  font-family:var(--mono);font-size:11.5px;color:#ffb9c2;background:rgba(255,90,110,.09);
+  border:1px solid rgba(255,90,110,.28);}
+.g-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px;position:relative;z-index:1;}
+@media(max-width:900px){.g-grid{grid-template-columns:repeat(2,1fr);}}
+.g-box{padding:16px 16px;border-radius:12px;background:rgba(9,10,16,.55);border:1px solid rgba(var(--gold-rgb),.16);}
+.g-box .k{font-family:var(--mono);font-size:10.5px;letter-spacing:1px;color:var(--dim);margin-bottom:7px;}
+.g-box .v{font-family:var(--mono);font-size:16px;color:var(--gold-l);font-weight:600;line-height:1.4;}
+.g-box .v small{font-size:11px;color:var(--muted);font-weight:400;}
+.g-addr{margin-top:20px;padding:15px 18px;border-radius:12px;position:relative;z-index:1;
+  background:rgba(9,10,16,.6);border:1px dashed rgba(var(--gold-rgb),.3);}
+.g-addr .k{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:1px;margin-bottom:7px;}
+.g-addr code{font-family:var(--mono);font-size:13px;color:var(--gold-l);word-break:break-all;}
+.g-note{margin-top:18px;padding:15px 18px;border-radius:12px;position:relative;z-index:1;
+  background:rgba(255,90,110,.06);border-left:3px solid var(--red);
+  font-size:13px;color:#ffc4cc;line-height:1.7;}
+.g-note b{color:#fff;}
+
+/* ---------- 量子破解流程 ---------- */
+.flow-wrap{position:relative;padding:44px 34px 40px;border-radius:22px;
+  background:linear-gradient(160deg,rgba(255,90,110,.06),var(--card) 40%);
+  border:1px solid rgba(255,90,110,.16);overflow:hidden;}
+.flow-wrap::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 85% 10%,rgba(255,90,110,.12),transparent 40%);}
+.chain{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;position:relative;z-index:2;}
+.node{position:relative;width:150px;padding:20px 16px;border-radius:14px;text-align:center;
+  background:rgba(12,14,22,.8);border:1px solid var(--line);}
+.node.locked{border-color:rgba(61,220,151,.35);}
+.node.public{border-color:rgba(70,214,232,.35);}
+.node.addr{border-color:rgba(var(--gold-rgb),.4);}
+.node .ico{font-size:26px;margin-bottom:8px;}
+.node b{display:block;font-family:var(--font-d);font-size:15px;margin-bottom:4px;}
+.node code{font-family:var(--mono);font-size:11px;color:var(--muted);}
+.node small{display:block;font-size:10px;color:var(--dim);margin-top:6px;}
+.node .tag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  font-family:var(--mono);font-size:9px;letter-spacing:1px;padding:2px 9px;border-radius:10px;
+  background:var(--bg2);border:1px solid var(--line);color:var(--gold);}
+.arrow{width:70px;height:2px;position:relative;background:linear-gradient(90deg,var(--gold-d),var(--gold));flex-shrink:0;}
+.arrow::after{content:'';position:absolute;right:-1px;top:-4px;border-left:9px solid var(--gold);
+  border-top:5px solid transparent;border-bottom:5px solid transparent;}
+.attack{margin-top:34px;position:relative;z-index:2;}
+.attack-title{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--red);
+  font-weight:600;margin-bottom:18px;font-family:var(--font-d);}
+.attack-title .bolt{font-size:20px;animation:blink 1.4s infinite;}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media(max-width:720px){.steps{grid-template-columns:1fr;}.arrow{width:34px;}.node{width:120px;}}
+.step{position:relative;padding:16px 18px;border-radius:12px;background:rgba(255,90,110,.05);
+  border:1px solid rgba(255,90,110,.18);display:flex;gap:13px;align-items:flex-start;}
+.step .n{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--red);
+  border:1px solid rgba(255,90,110,.4);border-radius:8px;width:26px;height:26px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;}
+.step p{font-size:13px;color:var(--muted);line-height:1.55;}
+.step p b{color:var(--ink);font-weight:600;}
+.attack-path{margin-top:20px;height:26px;position:relative;}
+.attack-path svg{width:100%;height:100%;overflow:visible;}
+.attack-path path{fill:none;stroke:var(--red);stroke-width:1.6;stroke-dasharray:7 7;
+  animation:dash 1.1s linear infinite;opacity:.7;}
+@keyframes dash{to{stroke-dashoffset:-28;}}
+.clarify{margin-top:26px;padding:20px 22px;border-radius:14px;position:relative;z-index:2;
+  background:linear-gradient(120deg,rgba(61,220,151,.08),rgba(var(--gold-rgb),.06));
+  border:1px solid rgba(61,220,151,.25);font-size:14px;line-height:1.75;color:var(--muted);}
+.clarify b{color:var(--green);}
+.clarify .warn{color:var(--red);font-weight:600;}
+
+/* ---------- 市场条 ---------- */
+.market{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px;}
+@media(max-width:720px){.market{grid-template-columns:repeat(2,1fr);}}
+.market div{padding:16px 14px;text-align:center;border-radius:12px;
+  background:rgba(255,90,110,.05);border:1px solid rgba(255,90,110,.16);}
+.market b{display:block;font-family:var(--mono);font-size:19px;color:var(--red);margin-bottom:4px;}
+.market span{font-size:11px;color:var(--dim);letter-spacing:.5px;}
+
+/* ---------- 事件时间线 ---------- */
+.tl{position:relative;padding-left:36px;}
+.tl::before{content:'';position:absolute;left:9px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(var(--gold),rgba(255,90,110,.65),var(--gold));opacity:.5;}
+.tl-item{position:relative;padding-bottom:28px;}
+.tl-item::before{content:'';position:absolute;left:-32px;top:6px;width:12px;height:12px;border-radius:50%;
+  background:var(--bg2);border:2px solid var(--gold);box-shadow:0 0 12px var(--gold);}
+.tl-item.hot::before{border-color:var(--red);box-shadow:0 0 12px var(--red);}
+.tl-item::after{content:'';position:absolute;left:-27px;top:18px;width:2px;height:calc(100% - 18px);
+  background:rgba(var(--gold-rgb),.18);}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item:last-child::after{display:none;}
+.tl-date{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:1px;margin-bottom:7px;}
+.tl-item.hot .tl-date{color:var(--red);}
+.tl-item h4{font-family:var(--font-d);font-size:16px;margin-bottom:7px;}
+.tl-item p{font-size:13px;color:var(--muted);line-height:1.75;}
+.tl-item p b{color:var(--ink);}
+.tl-item p .hl{color:var(--gold-l);}
+.tl-item p .danger{color:var(--red);}
+
+/* ---------- 各方表态 ---------- */
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media(max-width:900px){.voices{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.voices{grid-template-columns:1fr;}}
+.voice{padding:18px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);
+  transition:transform .35s cubic-bezier(.2,.8,.25,1),border-color .35s,box-shadow .35s;}
+.voice:hover{transform:translateY(-5px);border-color:rgba(var(--gold-rgb),.4);
+  box-shadow:0 16px 34px -18px rgba(0,0,0,.75),0 0 28px rgba(var(--gold-rgb),.1);}
+.voice .who{display:flex;align-items:center;gap:11px;margin-bottom:11px;}
+.voice .av{width:38px;height:38px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:19px;background:rgba(var(--gold-rgb),.1);border:1px solid var(--line);}
+.voice .nm{font-family:var(--font-d);font-size:14px;font-weight:700;line-height:1.3;}
+.voice .rl{font-size:10.5px;color:var(--dim);margin-top:2px;}
+.voice p{font-size:12.5px;color:var(--muted);line-height:1.7;}
+.voice p b{color:var(--ink);}
+.voice .pill{display:inline-block;margin-top:10px;padding:3px 9px;border-radius:6px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.5px;
+  color:var(--green);background:rgba(61,220,151,.08);border:1px solid rgba(61,220,151,.2);}
+.voice .pill.red{color:var(--red);background:rgba(255,90,110,.08);border-color:rgba(255,90,110,.22);}
+.voice .pill.gold{color:var(--gold-l);background:rgba(var(--gold-rgb),.08);border-color:rgba(var(--gold-rgb),.22);}
+
+/* ---------- 双列方案 ---------- */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px;}
+@media(max-width:820px){.two-col{grid-template-columns:1fr;}}
+.info-card{padding:30px 30px 28px;border-radius:20px;background:var(--card);
+  border:1px solid var(--line);position:relative;overflow:hidden;}
+.info-card.warn{background:linear-gradient(160deg,rgba(255,90,110,.07),var(--card) 45%);border-color:rgba(255,90,110,.2);}
+.info-card.safe{background:linear-gradient(160deg,rgba(61,220,151,.07),var(--card) 45%);border-color:rgba(61,220,151,.2);}
+.info-card h3{font-family:var(--font-d);font-size:21px;margin-bottom:18px;display:flex;align-items:center;gap:11px;}
+.info-card.warn h3 .em,.info-card.safe h3 .em{font-size:24px;}
+.big-why{font-size:15px;color:var(--ink);font-weight:600;line-height:1.7;padding:16px 18px;border-radius:12px;
+  background:rgba(255,255,255,.03);margin-bottom:14px;border-left:3px solid var(--red);}
+.big-why em{font-style:normal;color:var(--red);}
+.result-line{text-align:center;font-size:14px;color:var(--gold-l);font-weight:600;padding:12px;
+  border-radius:10px;background:rgba(var(--gold-rgb),.07);border:1px solid var(--line);}
+.check-list{list-style:none;}
+.check-list li{position:relative;padding-left:32px;margin-bottom:16px;font-size:14px;color:var(--muted);line-height:1.6;}
+.check-list li::before{content:'✓';position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;
+  color:#052013;background:var(--green);box-shadow:0 0 14px rgba(61,220,151,.4);}
+.check-list li b{color:var(--ink);}
+.note{margin-top:8px;padding:14px 16px;border-radius:12px;font-size:12.5px;line-height:1.65;
+  color:#ffd98a;background:rgba(247,167,44,.08);border:1px solid rgba(var(--gold-rgb),.2);}
+.note b{color:var(--gold-l);}
+
+/* ---------- 行动指南 ---------- */
+.act-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;}
+@media(max-width:900px){.act-grid{grid-template-columns:1fr;}}
+.act-card{padding:28px 28px 26px;border-radius:18px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden;}
+.act-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent);}
+.act-card.danger::before{background:linear-gradient(90deg,var(--red),transparent);}
+.act-card h3{font-family:var(--font-d);font-size:19px;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.act-list{list-style:none;counter-reset:a;}
+.act-list li{position:relative;padding-left:40px;margin-bottom:15px;font-size:13px;color:var(--muted);line-height:1.68;}
+.act-list li::before{counter-increment:a;content:counter(a);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:700;
+  color:var(--gold);background:rgba(var(--gold-rgb),.1);border:1px solid rgba(var(--gold-rgb),.3);}
+.act-list li b{color:var(--ink);}
+.act-list li .g{color:var(--green);}
+.route-list{list-style:none;}
+.route-list li{position:relative;padding:13px 0 13px 16px;border-bottom:1px dashed rgba(var(--gold-rgb),.16);
+  font-size:13px;color:var(--muted);line-height:1.65;}
+.route-list li:last-child{border-bottom:none;}
+.route-list li::before{content:'';position:absolute;left:0;top:22px;width:6px;height:6px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 8px rgba(var(--gold-rgb),.7);}
+.route-list li b{color:var(--gold-l);font-family:var(--font-d);font-size:14px;}
+.route-list li .red{color:var(--red);}
+.route-list li .green{color:var(--green);}
+.scam{margin-top:18px;padding:16px 18px;border-radius:12px;
+  background:rgba(255,90,110,.07);border:1px solid rgba(255,90,110,.3);
+  font-size:13px;color:#ffc4cc;line-height:1.7;}
+.scam b{color:#fff;}
+
+/* ---------- 总结横幅 ---------- */
+.summary{margin:80px 0 40px;position:relative;border-radius:22px;padding:40px 40px;
+  text-align:center;overflow:hidden;
+  background:linear-gradient(120deg,rgba(var(--gold-rgb),.16),rgba(var(--gold-rgb),.05) 50%,rgba(var(--gold-rgb),.16));
+  border:1px solid rgba(var(--gold-rgb),.4);
+  box-shadow:0 20px 70px -30px rgba(var(--gold-rgb),.4);}
+.summary::before{content:'';position:absolute;top:0;left:-60%;width:45%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,220,140,.18),transparent);
+  animation:sweep 5s ease-in-out infinite;}
+@keyframes sweep{0%,20%{left:-60%;}60%,100%{left:130%;}}
+.crown{font-size:38px;margin-bottom:14px;filter:drop-shadow(0 0 16px rgba(var(--gold-rgb),.6));}
+.summary .lead{font-family:var(--mono);font-size:12px;letter-spacing:4px;color:var(--gold);margin-bottom:14px;}
+.summary p{font-family:var(--font-d);font-size:clamp(17px,2.5vw,26px);font-weight:700;line-height:1.55;
+  background:linear-gradient(100deg,var(--gold-l),#fff,var(--gold-l));background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;}
+.summary p b{color:var(--gold-l);-webkit-text-fill-color:var(--gold-l);}
+.summary .sub{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.7;}
+
+/* ---------- 页脚 ---------- */
+footer{text-align:center;padding:44px 0 60px;font-family:var(--mono);font-size:12px;
+  color:var(--dim);letter-spacing:1.5px;border-top:1px solid var(--line);margin-top:40px;line-height:2;}
+footer b{color:var(--gold);}
+footer .coin-mini{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-4px;margin-right:8px;
+  background:linear-gradient(145deg,var(--gold-l),var(--gold-d));color:#7a4a08;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;font-size:12px;}
+footer .src{font-size:10.5px;color:#5a5346;}
+
+/* ---------- 滚动渐入 ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.8,.25,1),transform .8s cubic-bezier(.2,.8,.25,1);}
+.reveal.in{opacity:1;transform:none;}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+  .reveal{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+<!-- 背景层 -->
+<canvas id="bg"></canvas>
+<div class="nebula"><i></i><i></i><i></i></div>
+<div class="grid-bg"></div>
+<div class="btc-rain" id="btcRain"></div>
+<div class="scanline"></div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge"><span class="dot"></span> BITCOIN · QUANTUM SECURITY BRIEF</div>
+    <div class="coin-wrap">
+      <div class="coin-ring"></div>
+      <div class="coin">₿</div>
+    </div>
+    <h1>比特币地址类型 <em>&</em> 量子风险</h1>
+    <div class="hero-sub">简洁 <b>·</b> 关键 <b>·</b> 一图看懂</div>
+    <div class="hero-note">2026.12 完整版 · 中本创世地址 · Claude 密码事件 · 各方表态 · 行动指南</div>
+    <div class="hero-meta">
+      <div><b>5+1</b><span>ADDRESS TYPES</span></div>
+      <div><b>Shor</b><span>QUANTUM ALGORITHM</span></div>
+      <div><b>BIP-360</b><span>POST-QUANTUM PATH</span></div>
+    </div>
+    <div class="scroll-hint">SCROLL TO EXPLORE</div>
+  </section>
+
+  <!-- 01 地址类型 -->
+  <section class="sec" id="types">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">01 / ADDRESS TYPES</div>
+      <h2 class="sec-title">比特币常见的 <em>5</em> 种地址类型</h2>
+      <p class="sec-desc">地址的本质，是「公钥的哈希」或「脚本的哈希」。公钥是否在花费前就暴露，决定了量子风险的高低——这正是下面各类型的关键差别。</p>
+    </div>
+    <div class="addr-grid">
+      <div class="addr-card reveal" style="--c:#f7a72c;--c-rgb:247,167,44">
+        <div class="addr-num">1</div>
+        <div class="addr-icon">₿</div>
+        <div class="addr-name">Legacy 传统地址<small>LEGACY</small></div>
+        <div class="addr-prefix">以 1 开头</div>
+        <div class="addr-eg">1A1zP1e…</div>
+        <ul class="addr-feats"><li>P2PKH</li><li>最早的地址格式</li><li>花费时会公开公钥</li></ul>
+      </div>
+      <div class="addr-card reveal" style="--c:#4a90e2;--c-rgb:74,144,226">
+        <div class="addr-num">2</div>
+        <div class="addr-icon">₿</div>
+        <div class="addr-name">Nested SegWit<small>NESTED SEGWIT</small></div>
+        <div class="addr-prefix">以 3 开头</div>
+        <div class="addr-eg">3J98t1Wp…</div>
+        <ul class="addr-feats"><li>P2SH-P2WPKH</li><li>兼容旧钱包</li><li>更高效</li></ul>
+      </div>
+      <div class="addr-card reveal" style="--c:#2ec4b6;--c-rgb:46,196,182">
+        <div class="addr-num">3</div>
+        <div class="addr-icon">₿</div>
+        <div class="addr-name">Native SegWit<small>NATIVE SEGWIT</small></div>
+        <div class="addr-prefix">bc1q 开头</div>
+        <div class="addr-eg">bc1qxy2k…</div>
+        <ul class="addr-feats"><li>P2WPKH</li><li>手续费更低</li><li>静态时公钥被哈希隐藏</li></ul>
+      </div>
+      <div class="addr-card reveal" style="--c:#a98bff;--c-rgb:169,139,255">
+        <div class="addr-num">4</div>
+        <div class="addr-icon">₿</div>
+        <div class="addr-name">Taproot<small>TAPROOT</small></div>
+        <div class="addr-prefix">bc1p 开头</div>
+        <div class="addr-eg">bc1p5cyq…</div>
+        <ul class="addr-feats"><li>P2TR</li><li>Schnorr 签名</li><li>更强隐私，但内部含公钥</li></ul>
+      </div>
+      <div class="addr-card reveal" style="--c:#00b4d8;--c-rgb:0,180,216">
+        <div class="addr-num">5</div>
+        <div class="addr-icon">₿</div>
+        <div class="addr-name">P2WSH<small>PAY-TO-WITNESS-SCRIPT-HASH</small></div>
+        <div class="addr-prefix">bc1q 开头</div>
+        <div class="addr-eg">bc1q8yj0…</div>
+        <ul class="addr-feats"><li>P2WSH</li><li>多签 / 复杂脚本</li><li>花费时揭示脚本</li></ul>
+      </div>
+    </div>
+
+    <!-- 中本聪创世地址专题 -->
+    <div class="genesis reveal">
+      <div class="genesis-top">
+        <div class="genesis-coin">₿</div>
+        <div>
+          <div class="sec-kicker">GENESIS · THE ORIGINAL</div>
+          <h3>第 <span>0</span> 号地址：中本聪的创世输出</h3>
+          <p>2009 年 1 月 3 日创世区块的 50 BTC 奖励，锁定在一种最古老、也最脆弱的形式——<b>P2PK（Pay-to-Public-Key）</b>：公钥从资金诞生那一刻起就被直接写进链上脚本，没有地址哈希这层「门帘」。</p>
+          <div class="genesis-tagline">全链最典型的「公钥裸奔」样本 · 量子时代的头号目标</div>
+        </div>
+      </div>
+      <div class="g-grid">
+        <div class="g-box"><div class="k">BLOCK HEIGHT</div><div class="v">0 <small>2009.01.03</small></div></div>
+        <div class="g-box"><div class="k">REWARD</div><div class="v">50 BTC</div></div>
+        <div class="g-box"><div class="k">SCRIPT TYPE</div><div class="v">P2PK</div></div>
+        <div class="g-box"><div class="k">PUBLIC KEY</div><div class="v">链上永久公开</div></div>
+      </div>
+      <div class="g-addr">
+        <div class="k">常被称为「创世地址」（由同一把公钥推导的 P2PKH 形式，历年收到大量捐赠）</div>
+        <code>1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa</code>
+      </div>
+      <div class="g-note"><b>关键放大效应：</b>中本聪名下约 <b>110 万枚</b>、早期 P2PK 输出合计约 <b>170 万枚</b> BTC 的公钥早已公开。慢雾创始人余弦的判断被反复引用：<b>「是不是真 Q-Day，只看一个指标——中本聪那些 P2PK 下公钥暴露的币有没有异动，哪怕只动 1 聪。」</b> 2026 年 12 月 3 日，十余个沉睡约 17 年、各含 50 BTC 的早期 P2PK 地址被激活，但资金全部转入公钥被哈希隐藏的新一代原生隔离见证地址、且未进交易所——更像是「主动拉上门帘」的防御性搬家，而非被盗或砸盘。</div>
+    </div>
+  </section>
+
+  <!-- 02 量子破解 -->
+  <section class="sec" id="quantum">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">02 / QUANTUM THREAT</div>
+      <h2 class="sec-title">量子计算如何破解私钥？</h2>
+      <p class="sec-desc">只有<b>公钥已经暴露</b>的币才在这条攻击链上。公钥藏得好（未花费的新地址）时，攻击者连攻击的起点都拿不到。</p>
+    </div>
+    <div class="flow-wrap reveal">
+      <div class="chain">
+        <div class="node locked">
+          <span class="tag">秘密</span>
+          <div class="ico">🔒</div><b>私钥 d</b>
+          <code>d</code><small>绝不可泄露</small>
+        </div>
+        <div class="arrow"></div>
+        <div class="node public">
+          <span class="tag">可公开</span>
+          <div class="ico">🔑</div><b>公钥 Q</b>
+          <code>Q = d × G</code><small>椭圆曲线乘法</small>
+        </div>
+        <div class="arrow"></div>
+        <div class="node addr">
+          <span class="tag">链上可见</span>
+          <div class="ico">🏠</div><b>比特币地址</b>
+          <code>Hash(Q)</code><small>通常由公钥生成</small>
+        </div>
+      </div>
+
+      <div class="attack">
+        <div class="attack-title"><span class="bolt">⚡</span> 攻击路径 · 从公开信息反推秘密</div>
+        <div class="steps">
+          <div class="step"><span class="n">1</span><p>量子计算利用 <b>Shor 算法</b>，高效求解椭圆曲线离散对数问题。</p></div>
+          <div class="step"><span class="n">2</span><p>从公开的 <b>公钥 Q</b> 和生成元 <b>G</b>，反向推导出私钥 <b>d</b>。</p></div>
+          <div class="step"><span class="n">3</span><p>一旦获得私钥，即可签名转移资产，<b>进而窃取资金</b>。</p></div>
+        </div>
+        <div class="attack-path">
+          <svg viewBox="0 0 1000 26" preserveAspectRatio="none">
+            <path d="M60 13 C 250 13, 300 13, 500 13 S 800 13, 960 13"/>
+          </svg>
+        </div>
+      </div>
+      <div class="clarify"><b>必须澄清的两把「锁」：</b>比特币的 <b>SHA-256</b> 是账本防伪钢印，<b>secp256k1</b> 才是钱包的签名锁芯。2026 年 11 月 30 日 Anthropic 披露的弱点在 <b>NIST 后量子格密码</b>（ML-KEM / ML-DSA）上，<span class="warn">不是</span>比特币正在使用的椭圆曲线签名。所谓「AI 已破解 RSA / 比特币」是市场恐慌中的误读。</div>
+    </div>
+  </section>
+
+  <!-- 03 Claude 密码事件 -->
+  <section class="sec" id="claude">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">03 / THE 2026 WAKE-UP CALL</div>
+      <h2 class="sec-title">Claude 拉响警报：<em>一场密码学风波</em></h2>
+      <p class="sec-desc">从 AI 实验室的一篇理论论文，到国家安全机构表态、科技巨头联署，再到市场暴跌与远古地址苏醒——四天时间，把「后量子」这个十年后的考题提前端上了桌。</p>
+    </div>
+
+    <div class="market reveal">
+      <div><b>-12%~15%</b><span>BTC 单日最大跌幅</span></div>
+      <div><b>$52,000</b><span>盘中跌破关口</span></div>
+      <div><b>$10亿+</b><span>全网多头爆仓</span></div>
+      <div><b>13 个</b><span>17 年休眠 P2PK 地址激活</span></div>
+    </div>
+
+    <div class="tl reveal">
+      <div class="tl-item">
+        <div class="tl-date">2026.11.30</div>
+        <h4>Anthropic 公布四篇格密码论文 · Claude 参与发现</h4>
+        <p>借助尚未公开发布的 <span class="hl">Claude 强版模型</span>，研究人员在 NIST 后量子标准 <span class="hl">ML-KEM / ML-DSA</span> 中发现理论弱点，提出新的量子算法，理论上比已知方法更快地求解其背后的部分数学问题。但 Anthropic 明确强调：新算法<span class="danger">仅在远超现实密钥规模时才有理论速度优势</span>，仍需尚不存在的大型量子计算机，对今天的安全系统「没有现实后果」。同日 CEO Dario Amodei 宣布下一代模型训练暂停至少六周以提高对齐与安全；OpenAI 的 Sam Altman 发文《人们必须掌控未来》，OpenAI 也禁止研究人员用 AI 破解加密。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2026.12.01</div>
+        <h4>Vitalik Buterin：别打哑谜，寻找替代密码学基础</h4>
+        <p>Vitalik 在 Ethereum Research 发帖，区分<span class="hl">结构化格问题（Ring-LWE / Module-LWE）</span>与<span class="hl">普通 LWE</span>——受质疑的是为效率引入的结构化假设，普通版本并未被攻破。他呼吁为可编程密码学准备替代原语作为后备，并批评科技圈流行的「打哑谜式披露（vagueposting）」制造了不必要恐慌，主张回归开放科学。</p>
+      </div>
+      <div class="tl-item hot">
+        <div class="tl-date">2026.12.02</div>
+        <h4>NSA 等机构 + 八大科技巨头：加速迁移，但「无即时威胁」</h4>
+        <p>美国国家安全局（NSA）联合白宫国家网络总监办公室、CISA 发布技术建议，要求国家安全系统运营商<span class="danger">「立即加速」</span>迁移到后量子密码标准，同时明确「目前不存在迫在眉睫且广泛存在的现实威胁」，并提醒「先窃取、后解密」的长期风险。同日，亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI、甲骨文<span class="hl">八大巨头罕见联署</span>，支持采用 NIST 后量子密码（PQC）标准。Cloudflare CEO 随后在 X 上的模糊警告被大量误读，进一步放大市场恐慌。</p>
+      </div>
+      <div class="tl-item hot">
+        <div class="tl-date">2026.12.03</div>
+        <h4>市场踩踏 + 远古地址苏醒 · 恐慌到达顶点</h4>
+        <p>比特币一度跳水超 12%、24 小时重挫约 15%，跌破 5.2 万美元，全网超 10 亿美元多头爆仓；加密概念股盘前集体下挫，量子计算概念股逆势大涨。链上监测显示十余个休眠近 17 年的「中本聪时代」P2PK 地址（各含 50 BTC）被激活——但追踪显示资金<span class="hl">全部转入公钥被哈希隐藏的新地址、未流入交易所</span>，是防御性迁移而非被盗。马斯克转发 Grok 回应「比特币暂时安全，至少现在如此」；币安联合创始人何一也表示现有量子计算机远未达到破解签名的能力。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 各方表态 -->
+  <section class="sec" id="voices">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">04 / WHO SAID WHAT</div>
+      <h2 class="sec-title">各方表态：<em>分歧在哪，共识在哪</em></h2>
+      <p class="sec-desc">把噪音剥掉后，各方的共同结论其实相当一致：<b>今天没有现实攻击，但后量子迁移必须加快</b>。真正的分歧在于——比特币该怎么走那条路。</p>
+    </div>
+    <div class="voices">
+      <div class="voice reveal"><div class="who"><div class="av">🧪</div><div><div class="nm">Anthropic</div><div class="rl">AI 实验室 · 研究发布方</div></div></div><p>新算法只降低对两项后量子标准的<b>「长期信心」</b>；在真实参数下远慢于已知攻击。已测试过，<b>无法</b>对现有主流安全架构发起实际攻击。建议继续迁移、用最强参数、组合不同数学方法、让系统更易更新。</p><span class="pill gold">理论警示 · 无现实威胁</span></div>
+      <div class="voice reveal"><div class="who"><div class="av">🔐</div><div><div class="nm">密码学事件审查小组</div><div class="rl">21 位国际密码学家</div></div></div><p>11 月 16 日即收到初稿。初步评估：<b>尚不足以威胁当前广泛部署的密码标准</b>，ML-KEM / ML-DSA 未被实际攻破；同时建议继续后量子迁移、避免单点押注。</p><span class="pill">独立评估 · 通过</span></div>
+      <div class="voice reveal"><div class="who"><div class="av">🇫🇷</div><div><div class="nm">Nadim Kobeissi</div><div class="rl">法国密码学家</div></div></div><p>明确表示这项研究<b>不影响银行、比特币或以太坊背后使用的加密技术</b>——它针对的是另一种数学结构。</p><span class="pill">不波及 BTC / ETH</span></div>
+      <div class="voice reveal"><div class="who"><div class="av">Ξ</div><div><div class="nm">Vitalik Buterin</div><div class="rl">以太坊联合创始人</div></div></div><p>呼吁为未来密码学准备<b>替代基础（后备方案）</b>，区分结构化 LWE 与普通 LWE；同时炮轰「打哑谜式披露」，认为 AI 会同时加速密码分析与新基础的寻找。</p><span class="pill gold">另寻根基 · 反对 vagueposting</span></div>
+      <div class="voice reveal"><div class="who"><div class="av">₿</div><div><div class="nm">Adam Back</div><div class="rl">Blockstream CEO · 比特币早期开发者</div></div></div><p>比特币<b>并不使用</b> NIST 的格基 ML-DSA 签名，因此该论文不针对比特币；抗量子提案走<b>基于哈希的 SHRINCS</b>（类 SLH-DSA）路线。他支持自愿升级，反对用预设冻结机制强迫持有人搬迁，并质疑官方在细节未厘清前仓促要求加速迁移。</p><span class="pill">哈希签名 SHRINCS</span></div>
+      <div class="voice reveal"><div class="who"><div class="av">🐧</div><div><div class="nm">CZ（赵长鹏）</div><div class="rl">币安创始人</div></div></div><p>转发 Anthropic 披露并强调：<b>对当前系统没有实际后果</b>。指的是这项已发表技术，不等于对未来任何发现打包票。</p><span class="pill">无实际后果</span></div>
+      <div class="voice reveal"><div class="who"><div class="av">🏛️</div><div><div class="nm">NSA / CISA / ONCD</div><div class="rl">美国国家安全与网安机构</div></div></div><p>前沿 AI 展现解决部分数学难题的能力，叠加量子威胁，放大了<b>「先窃取、后解密」</b>的长期隐患；要求国安系统立即加速过渡，但强调<b>尚无即时广泛威胁</b>。</p><span class="pill red">加速迁移 · 非紧急崩溃</span></div>
+      <div class="voice reveal"><div class="who"><div class="av">🌐</div><div><div class="nm">八大科技巨头</div><div class="rl">亚马逊/Anthropic/苹果/Cloudflare/谷歌/微软/OpenAI/甲骨文</div></div></div><p>罕见联署《向后量子密码学过渡的联合声明》：<b>强烈支持</b>美国政府指引，敦促各组织采用 NIST PQC 标准并尽快加快迁移。措辞极简、未给时间表，反而放大了外界的想象空间。</p><span class="pill gold">联署 · 推动 PQC</span></div>
+      <div class="voice reveal"><div class="who"><div class="av">𝕏</div><div><div class="nm">马斯克 / Grok</div><div class="rl">xAI</div></div></div><p>「比特币暂时安全（至少现在如此）。」Grok：它像一把非常坚固的锁，今天的电脑甚至高端 AI 都撬不开；唯一可能的是<b>尚不存在的超级量子计算机</b>。人们已在研发更坚固的锁。</p><span class="pill">暂时安全</span></div>
+      <div class="voice reveal"><div class="who"><div class="av">👩‍💼</div><div><div class="nm">何一</div><div class="rl">币安联合创始人</div></div></div><p>AI 与量子计算虽快，但<b>尚未对比特币、以太坊构成即时威胁</b>。长远准备至关重要，没有任何单一主体能独自应对，呼吁开发者、矿工、交易所、ETF 发行方与安全研究员<b>公开协作</b>。</p><span class="pill">全行业协作</span></div>
+      <div class="voice reveal"><div class="who"><div class="av">🕵️</div><div><div class="nm">余弦（慢雾）</div><div class="rl">安全研究者</div></div></div><p>给出最直观的判据：<b>盯住中本聪 P2PK 下公钥暴露的 100 多万枚 BTC 是否异动，哪怕 1 聪</b>。没有异动就是恐慌先行；「即使 Q-Day 来了，相信人类的韧性。」</p><span class="pill gold">看链上，不看口号</span></div>
+      <div class="voice reveal"><div class="who"><div class="av">🎓</div><div><div class="nm">Scott Aaronson</div><div class="rl">理论计算机科学家</div></div></div><p>早已知道这项突破，认为更多发现是合理的。若真有一天出现能破解 RSA 的经典算法，他相信<b>AI 几乎肯定参与其中</b>——这才是更值得关注的信号。</p><span class="pill">AI 加速密码学</span></div>
+    </div>
+  </section>
+
+  <!-- 05 解决方案 -->
+  <section class="sec" id="solution">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">05 / THE FIX</div>
+      <h2 class="sec-title">风险应对 <em>&</em> 抗量子方案</h2>
+    </div>
+    <div class="two-col">
+      <div class="info-card warn reveal">
+        <h3><span class="em">🛡️</span> 为什么要换新地址？</h3>
+        <div class="big-why">因为一旦<em>公钥暴露</em>，量子计算机可能<em>反推私钥</em>，资产将面临风险。P2PK、已花费过的旧地址、长期持有的 Taproot 都在暴露之列。</div>
+        <div class="result-line">新地址 = 隐藏公钥 → 降低暴露风险</div>
+      </div>
+      <div class="info-card safe reveal">
+        <h3><span class="em">✅</span> 真正的抗量子方案是什么？</h3>
+        <ul class="check-list">
+          <li>使用<b>抗量子密码学</b>（如哈希签名、格基方案等）</li>
+          <li>采用<b>新的地址类型</b>（如 BIP-360 的 bc1z / P2MR）</li>
+          <li>并解决<b>旧资产的安全迁移</b>这一治理难题</li>
+        </ul>
+        <div class="note"><b>⚠ 注意：</b>目前主网上<b>不存在</b>已激活的「抗量子比特币地址」。P2MR 只是隐藏公钥，<b>本身不自带</b>抗量子签名；签名方案（哈希/格基/两者混合）仍是未决之争。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 行动指南 -->
+  <section class="sec" id="action">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">06 / WHAT TO DO NOW</div>
+      <h2 class="sec-title">怎么做：<em>个人</em>与<em>协议</em>两条线</h2>
+      <p class="sec-desc">技术可以靠代码升级，共识与人性升不了级。先看普通持币人现在能做什么，再看社区正在争什么。</p>
+    </div>
+    <div class="act-grid">
+      <div class="act-card reveal">
+        <h3>🧾 普通人：6 步行动清单</h3>
+        <ol class="act-list">
+          <li><b>别慌。</b>截至 2026-12-03，<span class="g">不存在能破解比特币密钥的量子计算机</span>，官方也确认当前无即时广泛威胁。</li>
+          <li><b>判断暴露面。</b>你的币是否在 P2PK 输出、<b>已经花费过</b>的旧地址、或长期持有的 Taproot 地址？这三类公钥已可见。</li>
+          <li><b>主动搬家。</b>用<b>自己的钱包</b>把全额扫入一个全新的原生隔离见证地址（bc1q），消除静态公钥暴露。从未花费过的新地址可以不动。</li>
+          <li><b>不复用地址。</b>每次收款使用新地址，避免把公钥反复推到链上。</li>
+          <li><b>大额长期持仓</b>考虑硬件钱包与分散托管；若币在交易所或 ETF，关注托管方是否公布后量子签名迁移计划（如 Coinbase 的 PQ-CoreKMS，预计一年内支持）。</li>
+          <li><b>盯住进展。</b>BIP-360 / BIP-361 是否进入激活、签名方案是否选定、钱包是否宣布支持 bc1z——这才是真正的信号。</li>
+        </ol>
+      </div>
+      <div class="act-card danger reveal">
+        <h3>⚙️ 协议与社区：四条路线之争</h3>
+        <ul class="route-list">
+          <li><b>路线一 · 紧急回滚 + 一键换算法</b>（中本聪 2010 年设想）：若 SHA-256 被突发攻破，固定诚实链并从那里换哈希继续。纸面止损最快，但<span class="red">治不了签名锁芯</span>，在今天的利益格局下强行作废历史几乎必然分叉。</li>
+          <li><b>路线二 · 渐进自愿迁移</b>（BIP-360 / BIP-361）：BIP-360 的 <b>P2MR（bc1z）</b> 类似 Taproot 但去掉 key-path 花费，链上不留公钥（2026-02 进入官方提案库，仍是草案）；BIP-361 拟在激活数年后限制旧签名。最稳妥，但周期漫长，只救得了「手里有钥匙的活人」。</li>
+          <li><b>路线三 · 哈希签名 SHRINCS</b>：Blockstream 等提出的基于哈希签名（类 SLH-DSA），紧凑模式 548 字节、备用模式 5,777 字节（当前 Schnorr 仅 64 字节），且紧凑模式<b>有状态</b>——钱包记错签名次数就可能被伪造。Blockstream 计划在 2027 年给出具体方案。</li>
+          <li><b>路线四 · 沉睡币处置</b>：<span class="red">BIP-361（到期冻结）</span> vs <span class="green">QSAVE（助记词失物招领）</span>/<span class="green">Hourglass（每日限流）</span>。约 110 万枚中本聪币与丢钥匙的老币永远无法自己搬家——冻不冻结，是整个升级中最尖锐的治理死结。</li>
+        </ul>
+        <div class="scam"><b>🚫 反诈提醒：</b>任何声称「已破解比特币」「主网已有抗量子地址」、或让你把币转到某个「量子安全地址」的钱包、代币、客服，<b>都是骗局</b>。恐慌周正是此类钓鱼的高发期。机构侧也在推进：2026 年 7 月 BlackRock、Coinbase、Strategy、Fidelity 等九家成立比特币安全联盟，承诺三年投入 1,500 万美元。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 总结 -->
+  <section class="summary reveal">
+    <div class="crown">👑</div>
+    <div class="lead">一句话总结</div>
+    <p>比特币真正的量子风险，是<b>公钥暴露</b>后<b>私钥可能被反推</b>；今天锁芯没坏，该做的是<b>拉上门帘、别信骗局、盯紧 BIP-360/361</b>。</p>
+    <div class="sub">AI 把原属于十年后的考题提前端上桌——技术能升级，共识不能；恐慌会过去，暴露的公钥不会。</div>
+  </section>
+
+  <footer>
+    <span class="coin-mini">₿</span> 作者 <b>911</b> &nbsp;·&nbsp; QUANTUM SECURITY BRIEF &nbsp;·&nbsp; STAY SAFE, STAY SOVEREIGN<br>
+    <span class="src">数据截至 2026-12-03 · 来源：Anthropic 研究公开信与四篇论文 · NSA/CISA/ONCD 联合建议 · 八大科技公司联合声明 · BIP-360/BIP-361 提案 · Blockstream Research · 公开媒体报道</span>
+  </footer>
+
+</div>
+
+<script>
+/* ---------- 粒子网络背景 ---------- */
+(function(){
+  const cv=document.getElementById('bg'),ctx=cv.getContext('2d');
+  let W=0,H=0,pts=[],dpr=Math.min(window.devicePixelRatio||1,2);
+  const mouse={x:-9999,y:-9999};
+  function resize(){
+    W=window.innerWidth;H=window.innerHeight;
+    cv.width=W*dpr;cv.height=H*dpr;
+    cv.style.width=W+'px';cv.style.height=H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.min(96,Math.max(42,Math.floor(W*H/17000)));
+    pts=Array.from({length:n},()=>({
+      x:Math.random()*W,y:Math.random()*H,
+      vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,
+      r:Math.random()*1.8+.7
+    }));
+  }
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    const LINK=132,LINK2=LINK*LINK;
+    for(let i=0;i<pts.length;i++){
+      const p=pts[i];
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;
+      if(p.y<0||p.y>H)p.vy*=-1;
+      const dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;
+      if(d2<150*150&&d2>1){const f=(1-Math.sqrt(d2)/150)*.8;p.x+=(dx/d2)*f*22;p.y+=(dy/d2)*f*22;}
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);
+      ctx.fillStyle='rgba(247,167,44,'+(.32+p.r*.16)+')';ctx.fill();
+    }
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;
+        if(d2<LINK2){
+          const al=(1-d2/LINK2)*.20;
+          ctx.strokeStyle='rgba(247,167,44,'+al+')';ctx.lineWidth=.7;
+          ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  window.addEventListener('resize',resize,{passive:true});
+  window.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY},{passive:true});
+  resize();frame();
+})();
+
+/* ---------- 漂浮比特币符号 ---------- */
+(function(){
+  const box=document.getElementById('btcRain');
+  const chars=['₿','₿','₿','◆','₿'];
+  for(let i=0;i<12;i++){
+    const s=document.createElement('span');
+    s.textContent=chars[i%chars.length];
+    s.style.left=(Math.random()*100)+'%';
+    s.style.top=(Math.random()*100)+'%';
+    s.style.fontSize=(30+Math.random()*90)+'px';
+    s.style.animation=`rise ${16+Math.random()*20}s linear infinite`;
+    s.style.animationDelay=(-Math.random()*20)+'s';
+    box.appendChild(s);
+  }
+})();
+
+/* ---------- 卡片 3D 悬停 ---------- */
+document.querySelectorAll('.addr-card').forEach(card=>{
+  card.addEventListener('pointermove',e=>{
+    if(window.matchMedia('(pointer:coarse)').matches)return;
+    const r=card.getBoundingClientRect();
+    const rx=((e.clientY-r.top)/r.height-.5)*-9;
+    const ry=((e.clientX-r.left)/r.width-.5)*11;
+    card.style.transform=`perspective(820px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-10px)`;
+  });
+  card.addEventListener('pointerleave',()=>{card.style.transform='';});
+});
+
+/* ---------- 滚动渐入 ---------- */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const sibs=[...el.parentElement.children].filter(x=>x.classList.contains('reveal'));
+      const idx=sibs.indexOf(el);
+      el.style.transitionDelay=(idx>=0&&sibs.length>1?idx*70:0)+'ms';
+      el.classList.add('in');
+      io.unobserve(el);
+    }
+  });
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
